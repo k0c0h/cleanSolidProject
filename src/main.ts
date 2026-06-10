@@ -1,8 +1,11 @@
 import './solid/SubscriptionBloc';
 import './solid/UserService';
+import './solid/Mailer';
 console.log('Hola Mundo');
 const subscriptionBloc = new SubscriptionBloc();
 const userService  = new UserService();
+const mailer = new Mailer();
 subscriptionBloc.onAddSubscription(1234);
 userService.loadUser(10);
 userService.saveUser({ id: 1, name: 'Kerlly' });
+mailer.sendEmail();

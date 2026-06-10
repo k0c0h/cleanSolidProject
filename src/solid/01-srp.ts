@@ -1,36 +1,22 @@
-interface User {
-    id: number;
-    name: string;
-}
+import { Mailer } from './Mailer';
+import { UserService } from './UserService';
 
-// Esta clase viola el Principio de Responsabilidad Única (SRP)
 class UserBloc {
+    constructor(
+        private userService: UserService,
+        private mailer: Mailer
+    ) {}
 
-    loadUser( id: number ) {
-        // Simula la carga de un usuario
-        console.log('Cargando usuario con id:', id);
+    loadUser(id: number) {
+        this.userService.loadUser(id);
     }
 
-    saveUser( user: User ) {
-        // Simula el guardado en base de datos
-        console.log('Guardando en base de datos:', user );
+    notifyUsers() {
+        this.mailer.sendEmail();
     }
-
-    notifyUser() {
-        // Simula el envío de notificaciones
-        console.log('Enviando correo a los usuarios');
-    }
-
-    onAddSubscription( subscriptionId: number ) {
-        // Simula la gestión de suscripciones
-        console.log('Agregando suscripción:', subscriptionId );
-    }
-
 }
 
-const userBloc = new UserBloc();
-
+const userBloc = new UserBloc(new UserService(), new Mailer());
 userBloc.loadUser(10);
-userBloc.saveUser({ id: 10, name: 'Fernando' });
-userBloc.notifyUser();
-userBloc.onAddSubscription(1234);
+userBloc.notifyUsers();
+

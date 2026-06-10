@@ -1,5 +1,10 @@
-class UserService{
-    
+export interface User {
+    id: number;
+    name: string;
+}
+
+export class UserService{
+
     loadUser( id: number ) {
         // Simula la carga de un usuario
         console.log('Cargando usuario con id:', id);

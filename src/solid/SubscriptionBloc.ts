@@ -1,5 +1,4 @@
-
-class SubscriptionBloc {
+export class SubscriptionBloc {
 
     onAddSubscription( subscriptionId: number ) {
         // Simula la gestión de suscripciones

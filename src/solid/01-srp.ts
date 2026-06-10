@@ -1,7 +1,5 @@
-interface User {
-    id: number;
-    name: string;
-}
+import { Mailer } from './Mailer';
+import { UserService } from './UserService';
 
 class UserBloc {
     constructor(
@@ -19,4 +17,6 @@ class UserBloc {
 }
 
 const userBloc = new UserBloc(new UserService(), new Mailer());
+userBloc.loadUser(10);
+userBloc.notifyUsers();
 

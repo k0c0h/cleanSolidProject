@@ -1,6 +1,6 @@
-import './solid/SubscriptionBloc';
-import './solid/UserService';
-import './solid/Mailer';
+import { SubscriptionBloc } from './solid/SubscriptionBloc';
+import { UserService } from './solid/UserService';
+import { Mailer } from './solid/Mailer';
 console.log('Hola Mundo');
 const subscriptionBloc = new SubscriptionBloc();
 const userService  = new UserService();
